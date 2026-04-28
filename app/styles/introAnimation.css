@@ -1,0 +1,75 @@
+/* ─── LogoMark wordmark ─────────────────────────────────────── */
+
+.logo-mark {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.logo-text {
+  color: #ffffff;
+}
+
+.logo-infinity {
+  color: #ffffff;
+  display: inline-block;
+  /* Subtle white glow — soft, not harsh */
+  text-shadow:
+    0 0 14px rgba(255, 255, 255, 0.5),
+    0 0 30px rgba(255, 255, 255, 0.2);
+  animation: infinityBreathe 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes infinityBreathe {
+  0%, 100% {
+    text-shadow:
+      0 0 10px rgba(255, 255, 255, 0.4),
+      0 0 22px rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    text-shadow:
+      0 0 20px rgba(255, 255, 255, 0.7),
+      0 0 40px rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* ─── Fixed logo — stays at top after intro completes ───────── */
+
+.intro-logo-fixed {
+  position: fixed;
+  left: 50%;
+  transform-origin: top center;
+  /* horizontal centering handled by Framer Motion x: '-50%' equivalent
+     via the `x` style below — we use translateX via left+x combo */
+  z-index: 10001;
+  pointer-events: none;
+  /* translateX(-50%) is applied via Framer's x in the component */
+}
+
+/* ─── Intro overlay ─────────────────────────────────────────── */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Subtle radial ambient behind the centered logo */
+.intro-ambient {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.04) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
